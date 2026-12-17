@@ -2,59 +2,49 @@ const{test,expect}=require('@playwright/test');
 
 test('End To End flow',async({page})=>
 {
-const expectedItem="iphone 13 pro";
+  
+const expectedItem="ADIDAS ORIGINAL";
+const type="aus";
+const con=" Australia";
 await page.goto("https://rahulshettyacademy.com/client/");
 const username=page.locator("#userEmail");
 const pass=page.locator("#userPassword");
 const loginButton=page.locator("input[name='login']");
-const products=page.locator(".card-body");
+
 
 await username.fill("onkar123@gmail.com");
 await pass.fill("Test@12345Mahesh");
 await loginButton.click();
 
+const products=page.locator(".card-body");
 const count=await products.count();
 console.log("Size of products is= "+count);
 
-for(let i=0;i<count;i++)
-{
-    if(await products.nth(i).locator("b").textContent()==expectedItem)
-    {
-       await products.nth(i).locator(".w-10.rounded").click();
-       console.log("Congratulations..."+expectedItem + " found at "+(i+1)+" location");
-       break;
-    }
-    
-    
-}
 
+//added to cart Page
+await products.first().waitFor();
+products.filter({hasText: expectedItem}).locator(".w-10.rounded").click();
 let msg=await page.locator("text= Product Added To Cart ").textContent();
 console.log("Grabbed message is= "+msg);
 
+//verifying item present at cart page
 await page.locator("button[routerlink*='cart']").click();
 await page.locator(".infoWrap").first().waitFor();
-let bool=await page.locator("h3:has-text('iphone 13 pro')").isVisible();
+let bool = await page.locator(`h3:has-text('${expectedItem}')`).isVisible();
 expect(bool).toBeTruthy();
 
+//if item present then we are entering details and place order
 await page.locator("text=Checkout").click();
-await page.locator(".user__address input").pressSequentially("ind",{delay:150});
+await page.locator(".user__address input").pressSequentially(type,{delay:150});
 await page.locator(".list-group-item").first().waitFor();
-const country=await page.locator(".list-group-item");
-const count1= await country.count();
-
-//await page.pause();
-await console.log("Count is = "+count1);
-for(let c=0;c<count1;c++)
-{
-    if(await country.nth(c).locator("text=India").textContent()===" India")
-      {
-        await country.nth(c).locator("text=India").click();
-        console.log("CLICKED...");
-        break;
-      }
-}
+const country=page.locator(".list-group-item");
+await country.first().waitFor();
+const cli= await country.filter({hasText:con});
+await cli.click();
 expect(await page.locator(".user__name label")).toHaveText("onkar123@gmail.com");
 await page.locator(".action__submit").click();
+
+//order confirmation page
 expect(await page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
 const OrderId=await page.locator(".em-spacer-1 label[class='ng-star-inserted']").textContent();
 console.log(OrderId);
@@ -64,6 +54,8 @@ await page.locator(".ng-star-inserted tr").first().waitFor();
 const PlacedOrders=await page.locator("tbody tr");
 const total=await PlacedOrders.count();
 console.log(total);
+
+//View Item from Myorders page
 let str=await OrderId.split("|")[1].trim();
 // let str1=await str[1].split(" ");
 // let bt=str.count();
