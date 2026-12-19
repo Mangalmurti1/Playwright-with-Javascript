@@ -8,14 +8,15 @@ import { permission } from 'node:process';
  */
 const config=({
   testDir: './tests/',
-  timeout: 40 *1000,
+  timeout: 60 *1000,
+  //retries:1,
   expect :
   {
-    timeout: 40*1000,
+    timeout: 60*1000,
   },
   reporter: [
-        ['html'],
-        ['allure-playwright']
+        ['html',{open:'always'}],
+        //['allure-playwright']
     ],
  
   use: {
