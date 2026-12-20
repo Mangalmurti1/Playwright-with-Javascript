@@ -5,13 +5,13 @@ const playwright=require('@playwright/test');
 setDefaultTimeout(60*1000);
 
 Given('a login to Ecommerce application with {string} and {string}',{timeout:60*1000},  async function (username, password) {
-  this.browser = await playwright.chromium.launch(
-    {
-      headless:false
-    });
-  this.context= await this.browser.newContext();
-  this.page= await this.context.newPage();
-  this.pm= new POManager(this.page,expect);
+  // this.browser = await playwright.chromium.launch(
+  //   {
+  //     headless:false
+  //   });
+  // this.context= await this.browser.newContext();
+  // this.page= await this.context.newPage();
+  // this.pm= new POManager(this.page,expect);
   const LP = await this.pm.getLoginPage();
   await LP.Goto();
   await LP.ValidLogin(username,password);
