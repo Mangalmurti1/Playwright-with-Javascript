@@ -5,7 +5,7 @@ const playwright = require('@playwright/test');
 //const { after } = require('node:test');
 
 
-Before(async function () {
+Before({ timeout: 120 * 1000 },async function () {
     this.browser = await playwright.chromium.launch(
         {
             headless: false
@@ -24,7 +24,7 @@ BeforeStep(function ({ pickleStep }) {
 
 });
 
-AfterStep(async function({pickleStep,result})
+AfterStep({ timeout: 120 * 1000 },async function({pickleStep,result})
 {
     if(result.status=== Status.FAILED)
     {

@@ -13,7 +13,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "MyTests": "npx playwright test --grep @Mahesh",
-    "CusConHeadedCLientAPP": "npx playwright test ./tests/ClientAppE2E.spec.js --config playwright.config1.js --project=\"Chrome execution\""
+    "CusConHeadedCLientAPP": "npx playwright test ./tests/ClientAppE2E.spec.js --config playwright.config1.js --project=\"Chrome execution\"",
+    "cucumberRegression":"npx cucumber-js --tags '@Regression' --retry 1 --exit --format html:cucumber-report.html"
   },
   "dependencies": {
     "@cucumber/cucumber": "^13.3.0",

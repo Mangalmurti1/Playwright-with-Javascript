@@ -2,16 +2,9 @@ const { When, Then ,Given, setDefaultTimeout} = require('@cucumber/cucumber');
 const{POManager}=require('../../Page Objects/POManager');
 const{expect}=require('@playwright/test');
 const playwright=require('@playwright/test');
-setDefaultTimeout(60*1000);
+//setDefaultTimeout(60*1000);
 
 Given('a login to Ecommerce application with {string} and {string}',{timeout:60*1000},  async function (username, password) {
-  // this.browser = await playwright.chromium.launch(
-  //   {
-  //     headless:false
-  //   });
-  // this.context= await this.browser.newContext();
-  // this.page= await this.context.newPage();
-  // this.pm= new POManager(this.page,expect);
   const LP = await this.pm.getLoginPage();
   await LP.Goto();
   await LP.ValidLogin(username,password);
@@ -37,4 +30,17 @@ await expect(successMessage).toHaveText(" Thankyou for the order. ");
 Then('Verify Order is present in the OrderHistory', async function () {
   const ocp= await this.pm.getOrderconfirmationPage(this.page);
 await ocp.FindAndViewOrder();
+});
+
+Given('login to the Ecommerce2 application with {string} and {string}',{timeout:120*1000}, async function (username, password) {
+  await this.page.goto("https://rahulshettyacademy.com/loginpagePractise/");
+  await this.page.getByLabel("Username:").fill(username);
+  await this.page.locator("#password").fill(password);
+  await this.page.locator("#signInBtn").click();
+});
+
+Then('verify the error message is displayed.',{timeout:120*1000},async function () {
+  // await this.page.pause();
+  console.log(await this.page.locator(".alert.alert-danger").textContent());
+  await expect(this.page.locator(".alert.alert-danger")).toContainText("Incorrect username/password.");
 });
