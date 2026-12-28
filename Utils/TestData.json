@@ -1,0 +1,16 @@
+[
+    {
+      "username":"onkar123@gmail.com",
+      "password":"Test@12345Mahesh",
+      "expectedItem":"iphone 13 pro",
+      "type":"zi",
+      "con":" Swaziland"
+    },
+    {
+      "username":"onkarsapkal123@gmail.com",
+      "password":"onkar@123",
+      "expectedItem":"ADIDAS ORIGINAL",
+      "type":"vi",
+      "con":" Latvia"
+    }
+]

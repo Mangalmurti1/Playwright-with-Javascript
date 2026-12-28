@@ -14,7 +14,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "MyTests": "npx playwright test --grep @Mahesh",
     "CusConHeadedCLientAPP": "npx playwright test ./tests/ClientAppE2E.spec.js --config playwright.config1.js --project=\"Chrome execution\"",
-    "cucumberRegression":"npx cucumber-js --tags '@Regression' --retry 1 --exit --format html:cucumber-report.html"
+    "cucumberRegression": "npx cucumber-js --tags '@Regression'"
   },
   "dependencies": {
     "@cucumber/cucumber": "^13.3.0",
@@ -190,6 +190,8 @@
     "zip-stream": "^4.1.1"
   },
   "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "allure": "^3.33.0",

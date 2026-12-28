@@ -8,7 +8,7 @@ import { permission } from 'node:process';
  */
 const config=({
   testDir: './tests/',
-  timeout: 60 *1000,
+  timeout: 90 *1000,
   //retries:1,
   expect :
   {

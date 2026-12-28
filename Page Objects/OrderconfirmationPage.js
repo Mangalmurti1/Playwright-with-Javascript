@@ -42,7 +42,7 @@ for(let x=0;x<total;x++)
  }
 }
 
-const summaryOrderId=await this.page.locator(".col-text").textContent();
+await expect(page.locator(".col-text")).toContainText(str);
 }
 }
 module.exports={OrderconfirmationPage};

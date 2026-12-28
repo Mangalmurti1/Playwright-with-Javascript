@@ -2,7 +2,7 @@ const { When, Then ,Given, setDefaultTimeout} = require('@cucumber/cucumber');
 const{POManager}=require('../../Page Objects/POManager');
 const{expect}=require('@playwright/test');
 const playwright=require('@playwright/test');
-//setDefaultTimeout(60*1000);
+
 
 Given('a login to Ecommerce application with {string} and {string}',{timeout:60*1000},  async function (username, password) {
   const LP = await this.pm.getLoginPage();
@@ -40,7 +40,7 @@ Given('login to the Ecommerce2 application with {string} and {string}',{timeout:
 });
 
 Then('verify the error message is displayed.',{timeout:120*1000},async function () {
-  // await this.page.pause();
   console.log(await this.page.locator(".alert.alert-danger").textContent());
   await expect(this.page.locator(".alert.alert-danger")).toContainText("Incorrect username/password.");
 });
+
