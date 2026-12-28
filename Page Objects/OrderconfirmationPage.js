@@ -1,9 +1,10 @@
 class OrderconfirmationPage
 {
 
-      constructor(page)
+      constructor(page,expect)
       {
         this.page=page;
+        this.expect=expect;
         this.OrderId=page.locator(".em-spacer-1 label[class='ng-star-inserted']");
         this.Myorderbutton=page.locator("button[routerlink*='myorders']");
         this.displayedOrders= page.locator(".ng-star-inserted tr");
@@ -42,7 +43,7 @@ for(let x=0;x<total;x++)
  }
 }
 
-await expect(page.locator(".col-text")).toContainText(str);
+await this.expect(this.page.locator(".col-text")).toContainText(str);
 }
 }
 module.exports={OrderconfirmationPage};

@@ -14,7 +14,7 @@ class POManager
    this.DP=new DashboardPage(page);
    this. CP=new CartPage(page);
    this.ChkPage= new CheckoutPage(page);
-   this.ocp= new OrderconfirmationPage(page);
+   this.ocp= new OrderconfirmationPage(page,expect);
   }
   getLoginPage()
   {

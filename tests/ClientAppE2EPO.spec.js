@@ -32,7 +32,7 @@ const successMessage=await ChkPage.FillShippingInfo(type,con);
 await expect(successMessage).toHaveText(" Thankyou for the order. ");
 
 //order confirmation page
-const ocp= pm.getOrderconfirmationPage(page);
+const ocp= pm.getOrderconfirmationPage(page,expect);
 await ocp.FindAndViewOrder();
 
 
